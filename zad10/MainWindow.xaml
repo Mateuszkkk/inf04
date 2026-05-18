@@ -1,0 +1,57 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="Konfigurator usługi pocztowej" Height="450" Width="800">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" VerticalAlignment="Top">
+            <GroupBox Header="Wybierz usługę" Padding="10" Margin="0,0,0,15">
+                <StackPanel>
+                    <RadioButton x:Name="RbList" Content="List (4,99 zł)" IsChecked="True" Checked="Usluga_Checked" Margin="0,5"/>
+                    <RadioButton x:Name="RbPaczka" Content="Paczka (14,99 zł)" Checked="Usluga_Checked" Margin="0,5"/>
+                    <RadioButton x:Name="RbKurier" Content="Kurier Ekspresowy (29,99 zł)" Checked="Usluga_Checked" Margin="0,5"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Opcje dodatkowe" Padding="10" Margin="0,0,0,15">
+                <StackPanel>
+                    <CheckBox x:Name="CbUbezpieczenie" Content="Ubezpieczenie (+3,00 zł)" Checked="Opcja_Changed" Unchecked="Opcja_Changed" Margin="0,5"/>
+                    <CheckBox x:Name="CbOdbior" Content="Potwierdzenie odbioru (+1,50 zł)" Checked="Opcja_Changed" Unchecked="Opcja_Changed" Margin="0,5"/>
+                </StackPanel>
+            </GroupBox>
+
+            <UniformGrid Columns="2" Margin="0,10,0,0">
+                <Button x:Name="BtnZamow" Content="ZAMÓW" Click="BtnZamow_Click" Height="35" Margin="0,0,5,0"/>
+                <Button x:Name="BtnResetuj" Content="RESETUJ" Click="BtnResetuj_Click" Height="35" Margin="5,0,0,0"/>
+            </UniformGrid>
+        </StackPanel>
+
+        <Border Grid.Column="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="5" Margin="20,0,0,0" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="150"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Image x:Name="ImgUsluga" Grid.Row="0" HorizontalAlignment="Left" Width="200" Height="150" Stretch="Uniform"/>
+
+                <TextBlock x:Name="TxtNazwa" Grid.Row="1" FontSize="18" FontWeight="Bold" Margin="0,15,0,5"/>
+                <TextBlock x:Name="TxtOpis" Grid.Row="2" FontSize="14" Foreground="#555555" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                <TextBlock x:Name="TxtData" Grid.Row="3" FontSize="12" Foreground="#888888" Margin="0,0,0,15"/>
+
+                <TextBlock x:Name="TxtCena" Grid.Row="4" FontSize="20" FontWeight="Black" Foreground="#222222" VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

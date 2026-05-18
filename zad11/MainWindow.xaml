@@ -1,0 +1,70 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="Zadania Projektowe" Height="500" Width="850">
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="400"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="0,0,15,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="LISTA ZADAŃ" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Filtruj status: " VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="CboFiltr" Width="150" SelectionChanged="CboFiltr_SelectionChanged">
+                    <ComboBoxItem Content="Wszystkie" IsSelected="True"/>
+                    <ComboBoxItem Content="Nowe"/>
+                    <ComboBoxItem Content="W trakcie"/>
+                    <ComboBoxItem Content="Zakończone"/>
+                </ComboBox>
+            </StackPanel>
+
+            <ListBox x:Name="LstZadania" Grid.Row="2" SelectionChanged="LstZadania_SelectionChanged"/>
+        </Grid>
+
+        <StackPanel Grid.Column="1" Margin="15,0,0,0">
+            <TextBlock Text="NOWE ZADANIE / PODGLĄD" FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Opis:" Margin="0,5,0,2"/>
+            <TextBox x:Name="TxtOpis" Height="60" TextWrapping="Wrap" AcceptsReturn="True" TextChanged="TxtOpis_TextChanged"/>
+
+            <TextBlock Text="Priorytet:" Margin="0,10,0,2"/>
+            <ComboBox x:Name="CboPriorytet">
+                <ComboBoxItem Content="1"/>
+                <ComboBoxItem Content="2"/>
+                <ComboBoxItem Content="3"/>
+            </ComboBox>
+
+            <TextBlock Text="Termin:" Margin="0,10,0,2"/>
+            <DatePicker x:Name="DpTermin"/>
+
+            <TextBlock Text="Status:" Margin="0,10,0,2"/>
+            <ComboBox x:Name="CboStatus">
+                <ComboBoxItem Content="Nowe"/>
+                <ComboBoxItem Content="W trakcie"/>
+                <ComboBoxItem Content="Zakończone"/>
+            </ComboBox>
+
+            <Grid Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="BtnDodaj" Grid.Column="0" Content="DODAJ ZADANIE" Height="35" Margin="0,0,5,0" IsEnabled="False" Click="BtnDodaj_Click"/>
+                <Button x:Name="BtnUsun" Grid.Column="1" Content="USUŃ" Height="35" Margin="5,0,0,0" Click="BtnUsun_Click"/>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Window>
